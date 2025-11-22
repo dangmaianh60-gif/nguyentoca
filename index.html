@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nguyên tố Canxi (Ca)</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #eef5ff;
+        color: #333;
+    }
+
+    header {
+        background: linear-gradient(135deg, #6dd5fa, #2980b9);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 40px;
+        font-weight: 700;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 30px auto;
+    }
+
+    .card {
+        background: white;
+        padding: 20px 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+        margin-top: 0;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        background: #3498db;
+        color: white;
+        cursor: pointer;
+        margin-right: 10px;
+        font-size: 14px;
+        transition: 0.25s;
+    }
+
+    button:hover {
+        background: #1d6fa5;
+    }
+
+    ul { margin-top: 8px; }
+
+    pre {
+        background: #ecf0f1;
+        padding: 10px 15px;
+        border-radius: 6px;
+    }
+
+    .property-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .property-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .property-table td:first-child {
+        font-weight: 600;
+        width: 40%;
+    }
+
+    /* =============== ELECTRON QUAY =============== */
+
+    .atom-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .atom {
+        position: relative;
+        width: 360px;
+        height: 360px;
+    }
+
+    .nucleus {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        background: #2c3e50;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 22px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 15px rgba(0,0,0,0.4) inset;
+    }
+
+    .orbit {
+        position: absolute;
+        border: 2px solid #7f8c8d;
+        border-radius: 50%;
+        animation: rotate linear infinite;
+    }
+
+    .electron {
+        width: 14px;
+        height: 14px;
+        background: #3498db;
+        border-radius: 50%;
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .orbit.k { width: 120px; height: 120px; top: 120px; left: 120px; animation-duration: 3s; }
+    .orbit.l { width: 200px; height: 200px; top: 80px; left: 80px; animation-duration: 5s; }
+    .orbit.m { width: 280px; height: 280px; top: 40px; left: 40px; animation-duration: 7s; }
+    .orbit.n { width: 350px; height: 350px; top: 5px; left: 5px; animation-duration: 9s; }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Nguyên tố Canxi (Ca)</h1>
+</header>
+
+<div class="container">
+
+<!-- PHÁT ÂM -->
+<div class="card">
+    <h2><i class="fa-solid fa-volume-high"></i> Phát âm tên nguyên tố</h2>
+    <button onclick="speak('calcium','en-GB')"><i class="fa-solid fa-headphones"></i> Anh (UK)</button>
+    <button onclick="speak('calcium','en-US')"><i class="fa-solid fa-microphone"></i> Mỹ (US)</button>
+    <button onclick="speak('can-xi','vi-VN')"><i class="fa-solid fa-language"></i> Tiếng Việt</button>
+</div>
+
+<script>
+function speak(text, lang){
+    const s = new SpeechSynthesisUtterance(text);
+    s.lang = lang;
+    speechSynthesis.speak(s);
+}
+</script>
+
+<!-- MÔ HÌNH ELECTRON -->
+<div class="card">
+    <h2><i class="fa-solid fa-atom"></i> Mô hình nguyên tử Ca (Electron động)</h2>
+
+    <div class="atom-container">
+        <div class="atom">
+            <div class="nucleus">Ca<br>Z=20</div>
+
+            <!-- K: 2e -->
+            <div class="orbit k">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(60px);"></div>
+            </div>
+
+            <!-- L: 8e -->
+            <div class="orbit l">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(45deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(90deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(135deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(225deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(270deg) translateX(100px);"></div>
+                <div class="electron" style="transform: rotate(315deg) translateX(100px);"></div>
+            </div>
+
+            <!-- M: 8e -->
+            <div class="orbit m">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(45deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(90deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(135deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(225deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(270deg) translateX(140px);"></div>
+                <div class="electron" style="transform: rotate(315deg) translateX(140px);"></div>
+            </div>
+
+            <!-- N: 2e -->
+            <div class="orbit n">
+                <div class="electron"></div>
+                <div class="electron" style="transform: rotate(180deg) translateX(175px);"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- THÔNG TIN CƠ BẢN -->
+<div class="card">
+    <h2><i class="fa-solid fa-book"></i> Thông tin cơ bản</h2>
+    <table class="property-table">
+        <tr><td>Ký hiệu hoá học</td><td>Ca</td></tr>
+        <tr><td>Tên tiếng Việt</td><td>Canxi</td></tr>
+        <tr><td>Tên tiếng Anh</td><td>Calcium</td></tr>
+        <tr><td>Phiên âm</td><td>/ˈkælsiəm/</td></tr>
+        <tr><td>Số hiệu nguyên tử</td><td>20</td></tr>
+        <tr><td>Nguyên tử khối</td><td>40.078</td></tr>
+        <tr><td>Độ âm điện</td><td>1.00</td></tr>
+        <tr><td>Nhóm</td><td>IIA (Nhóm 2 – Kim loại kiềm thổ)</td></tr>
+        <tr><td>Chu kì</td><td>4</td></tr>
+        <tr><td>Cấu hình electron</td><td>1s² 2s² 2p⁶ 3s² 3p⁶ 4s²</td></tr>
+        <tr><td>Số oxi hoá</td><td>+2</td></tr>
+    </table>
+</div>
+
+<!-- TÍNH CHẤT VẬT LÍ -->
+<div class="card">
+    <h2><i class="fa-solid fa-flask"></i> Tính chất vật lí</h2>
+    <ul>
+        <li>Kim loại màu trắng bạc, hơi mềm.</li>
+        <li>Khối lượng riêng: 1.55 g/cm³.</li>
+        <li>Nhiệt độ nóng chảy: 842°C.</li>
+        <li>Nhiệt độ sôi: 1484°C.</li>
+        <li>Là chất dẫn điện và dẫn nhiệt tốt.</li>
+        <li>Bị oxi hoá chậm trong không khí → tạo lớp CaO.</li>
+    </ul>
+</div>
+
+<!-- TÍNH CHẤT HOÁ HỌC -->
+<div class="card">
+    <h2><i class="fa-solid fa-fire-flame-simple"></i> Tính chất hoá học</h2>
+    <ul>
+        <li>Là kim loại hoạt động mạnh nhưng yếu hơn Na, K.</li>
+        <li>Dễ nhường 2 electron → Ca²⁺.</li>
+        <li>Phản ứng với nước (nhanh hơn Mg nhưng chậm hơn Na):</li>
+        <li>Phản ứng với oxi → CaO, Ca₂O₂.</li>
+        <li>Phản ứng với halogen → CaCl₂, CaBr₂,…</li>
+        <li>Bị oxi hoá bởi axit → giải phóng H₂.</li>
+    </ul>
+</div>
+
+<!-- ỨNG DỤNG -->
+<div class="card">
+    <h2><i class="fa-solid fa-hammer"></i> Ứng dụng</h2>
+    <ul>
+        <li>Chế tạo hợp kim nhẹ (Al–Ca, Mg–Ca).</li>
+        <li>Dùng để khử trong luyện kim.</li>
+        <li>CaCO₃ dùng trong xi măng, vôi, đá phấn.</li>
+        <li>CaCl₂ dùng làm khô khí, xử lý đường băng.</li>
+        <li>Ca(OH)₂ dùng trong xử lý nước.</li>
+        <li>CaSO₄ dùng làm thạch cao.</li>
+        <li>Vai trò sinh học quan trọng: cấu tạo xương, răng.</li>
+    </ul>
+</div>
+
+<!-- PHƯƠNG TRÌNH -->
+<div class="card">
+    <h2><i class="fa-solid fa-square-root-variable"></i> Một số phương trình phản ứng của Ca</h2>
+
+    <h3>1. Với nước</h3>
+    <pre>Ca + 2H₂O → Ca(OH)₂ + H₂↑</pre>
+
+    <h3>2. Với oxi</h3>
+    <pre>2Ca + O₂ → 2CaO</pre>
+
+    <h3>3. Với halogen</h3>
+    <pre>Ca + Cl₂ → CaCl₂</pre>
+
+    <h3>4. Với axit</h3>
+    <pre>Ca + 2HCl → CaCl₂ + H₂↑</pre>
+
+    <h3>5. Với lưu huỳnh</h3>
+    <pre>Ca + S → CaS</pre>
+
+    <h3>6. Nhiệt phân muối – bazơ</h3>
+    <pre>CaCO₃ → CaO + CO₂</pre>
+    <pre>Ca(OH)₂ → CaO + H₂O</pre>
+
+</div>
+
+</div>
+
+</body>
+</html>
